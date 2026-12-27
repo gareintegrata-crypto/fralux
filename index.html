@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="img/logo-fralux.png">
+<title>FRALUX · Perfumería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500;600&family=Amiri&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0b0b; --muted:#6f6f6f; --line:#e6e6e6; --card:#f5f4f2;
+    --gold:#b8955a; --night:#14110e;
+    --serif:"Cormorant Garamond", "Times New Roman", serif;
+    --sans:"Inter", "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+
+  /* ---------- Header ---------- */
+  header{position:fixed;inset:0 0 auto 0;height:88px;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 48px;transition:background .35s,color .35s,border-color .35s;color:#fff;border-bottom:1px solid transparent}
+  header.solid{background:#fff;color:var(--ink);border-color:var(--line)}
+  header .left{font-size:13px;font-weight:500;display:flex;gap:8px;align-items:center}
+  header .nav{display:flex;gap:22px;margin-left:30px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+  header .nav a:hover{text-decoration:underline;text-underline-offset:4px}
+  .empty{grid-column:1/-1;background:var(--card);padding:90px 24px;text-align:center}
+  .empty h3{font-family:var(--serif);font-weight:400;font-size:30px;margin:12px 0 10px}
+  .empty p{color:var(--muted);font-size:14px}
+  #disenador,#catalogo{scroll-margin-top:88px}
+  .logo img{height:66px;width:auto;display:block}
+  footer .flogo{height:110px;width:auto}
+  .tabs{display:flex;justify-content:center;gap:0;padding-top:118px;border-bottom:1px solid var(--line)}
+  .tabs a{padding:18px 34px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tabs a.active{color:var(--ink);border-color:var(--ink)}
+  .tabs a:hover{color:var(--ink)}
+  header .nav a.active{text-decoration:underline;text-underline-offset:5px}
+  .page[hidden]{display:none}
+  .page .intro{padding-top:80px}
+  .logo{font-family:var(--serif);font-size:30px;letter-spacing:.32em;font-weight:500;text-align:center;line-height:1}
+  .logo small{display:block;font-family:"Amiri",serif;font-size:13px;letter-spacing:0;opacity:.75;margin-top:2px}
+  header .right{display:flex;justify-content:flex-end;gap:26px;align-items:center;font-size:12px;font-weight:600;letter-spacing:.06em}
+  header svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;height:100vh;min-height:620px;overflow:hidden;color:#fff;
+    background:radial-gradient(ellipse at 70% 40%, #6b4a26 0%, #2a1c10 45%, #0d0906 100%)}
+  .hero .arch{position:absolute;left:50%;top:14%;transform:translateX(-50%);width:min(460px,70vw);height:78%;
+    border-radius:230px 230px 0 0;background:linear-gradient(180deg,#d9b27a22,#00000000 70%);border:1px solid #d9b27a40}
+  .hero .pattern{position:absolute;inset:0;opacity:.07;background-image:
+    repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 28px),repeating-linear-gradient(-45deg,#fff 0 1px,transparent 1px 28px)}
+  .hero .bottle-hero{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);width:min(260px,40vw,calc((100vh - 260px)*.8));filter:drop-shadow(0 40px 50px #000a)}
+  .hero .caption{position:absolute;bottom:56px;left:0;right:0;text-align:center}
+  .hero .caption p{font-size:14px;font-weight:500;margin-bottom:18px;letter-spacing:.02em}
+  .btn{display:inline-block;border:1px solid currentColor;padding:13px 26px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:transparent;color:inherit;transition:background .25s,color .25s}
+  .hero .btn:hover{background:#fff;color:var(--ink)}
+  .btn.dark:hover{background:var(--ink);color:#fff}
+
+  /* ---------- Intro ---------- */
+  .intro{max-width:720px;margin:0 auto;padding:190px 24px 70px;text-align:center}
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.5vw,54px);line-height:1.08;margin:18px 0 22px}
+  .intro p{color:#444;line-height:1.75;font-size:15px;font-weight:300}
+  .intro .ar{font-family:"Amiri",serif;font-size:22px;color:var(--gold);margin-top:22px}
+
+  /* ---------- Filters ---------- */
+  .toolbar{position:sticky;top:88px;z-index:20;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 48px;height:58px}
+  .filters{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{white-space:nowrap;flex:none}
+  .count{white-space:nowrap;margin-left:24px}
+  .filters button{background:none;border:none;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:20px 0;border-bottom:1px solid transparent}
+  .filters button.active,.filters button:hover{color:var(--ink);border-color:var(--ink)}
+  .count{font-size:12px;color:var(--muted)}
+
+  /* ---------- Grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#fff;padding:2px 0}
+  .card{background:var(--card);position:relative;cursor:pointer;overflow:hidden}
+  .card .img{aspect-ratio:4/5;padding:6%;display:flex;align-items:center;justify-content:center;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .img{transform:scale(1.04)}
+  .card .img img{width:100%;height:100%;object-fit:contain}
+  .card .img:has(img){padding:4%;background:#fff}
+  .card.feature .img:has(img){padding:4% 0}
+  .card.feature{grid-column:span 2}
+  .card.feature .img{aspect-ratio:8/5;padding:4% 0}
+  .card.feature .img img{width:auto;height:100%;max-width:100%}
+  .modal .pimg img{width:100%;height:100%;object-fit:contain}
+  .modal .pimg:has(img){background:#fff}
+  .card .img svg{width:44%;filter:drop-shadow(0 26px 22px #0002)}
+  .card .tag,.card .fav{z-index:2}
+  .card .tag{position:absolute;top:22px;left:24px;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .card .fav{position:absolute;top:18px;right:20px;background:none;border:none}
+  .card .fav svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.4}
+  .card .fav.on svg{fill:var(--ink)}
+  .card .info{background:#fff;padding:22px 24px 30px;text-align:center}
+  .card .house{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .card h3{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:-.01em;margin:6px 0 6px}
+  .card .price{font-size:13px;color:#333}
+
+  /* ---------- Editorial band ---------- */
+  .band{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:110px 64px}
+  .tile .visual{aspect-ratio:16/11;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+  .tile h4{font-size:15px;font-weight:600;text-transform:uppercase;text-align:center;margin-top:28px}
+  .tile p{text-align:center;color:var(--muted);font-size:13px;margin-top:12px;line-height:1.6;max-width:430px;margin-inline:auto}
+  .v1{background:linear-gradient(160deg,#2b1d12,#5a3b1d 60%,#1a120b)}
+  .v2{background:linear-gradient(160deg,#e9e1d4,#cdbb9c)}
+  .v1 .ar-big{font-family:"Amiri",serif;font-size:120px;color:#d9b27a;opacity:.85}
+  .notes-list{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding:30px}
+  .notes-list span{background:#fff9;border:1px solid #fff;padding:10px 16px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:#fff;padding:80px 48px 40px}
+  footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:60px;border-bottom:1px solid #333}
+  footer h5{font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px;color:#aaa;font-weight:600}
+  footer li{list-style:none;font-size:13px;margin-bottom:10px;color:#ddd}
+  footer .news input{width:100%;background:none;border:none;border-bottom:1px solid #666;color:#fff;padding:12px 0;font-size:14px;font-family:inherit;outline:none}
+  footer .bottom{display:flex;justify-content:space-between;align-items:center;padding-top:34px}
+  footer .bottom .logo{font-size:44px}
+  footer .legal{font-size:11px;color:#888}
+
+  /* ---------- Modal ---------- */
+  .modal{position:fixed;inset:0;z-index:100;display:none}
+  .modal.open{display:block}
+  .modal .shade{position:absolute;inset:0;background:#0007;animation:fade .3s}
+  .modal .panel{position:absolute;right:0;top:0;bottom:0;width:min(980px,100%);background:#fff;display:grid;grid-template-columns:1fr 1fr;animation:slide .45s cubic-bezier(.2,.7,.2,1)}
+  .modal .pimg{background:var(--card);display:flex;align-items:center;justify-content:center}
+  .modal .pimg svg{width:52%;filter:drop-shadow(0 30px 26px #0003)}
+  .modal .pbody{padding:70px 48px;overflow:auto}
+  .modal .close{position:absolute;top:22px;right:26px;background:none;border:none;font-size:26px;line-height:1}
+  .modal h2{font-size:22px;font-weight:600;text-transform:uppercase;margin:10px 0 6px;letter-spacing:-.01em}
+  .modal .ar{font-family:"Amiri",serif;font-size:20px;color:var(--gold)}
+  .modal .price{font-size:16px;margin:18px 0 4px}
+  .modal .ref{font-size:11px;color:var(--muted)}
+  .modal .desc{font-size:14px;line-height:1.75;color:#444;font-weight:300;margin:26px 0}
+  .pyramid{border-top:1px solid var(--line)}
+  .pyramid div{display:grid;grid-template-columns:110px 1fr;padding:16px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .pyramid b{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:2px}
+  .specs{display:flex;gap:10px;margin:24px 0 30px;flex-wrap:wrap}
+  .specs span{border:1px solid var(--line);padding:8px 12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .modal .cta{display:block;width:100%;background:var(--ink);color:#fff;border:none;padding:17px;font-size:11px;letter-spacing:.14em;font-weight:600;text-transform:uppercase}
+  .modal .cta:hover{background:#333}
+  @keyframes fade{from{opacity:0}} @keyframes slide{from{transform:translateX(40px);opacity:0}}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .band{grid-template-columns:1fr;padding:70px 20px}
+    footer .cols{grid-template-columns:1fr 1fr}
+    .modal .panel{grid-template-columns:1fr;overflow:auto}
+    .modal .pimg{min-height:340px}
+  }
+  @media (max-width:640px){
+    .tabs a{padding:16px 14px;font-size:11px;letter-spacing:.08em}
+    header{padding:0 18px} header .left span,header .left .nav,header .right .menu-txt{display:none}
+    .logo{font-size:22px} .logo img{height:52px}
+    .toolbar{padding:0 18px;overflow-x:auto} .filters{gap:20px} .count{display:none}
+    .grid{grid-template-columns:1fr} .card.feature{grid-column:span 1}
+    footer{padding:60px 20px 30px} footer .cols{grid-template-columns:1fr}
+  }
+  @media print{
+    header,.toolbar,.modal,.hero .caption .btn{display:none}
+    .hero{height:auto;min-height:0;padding:120px 0 200px}
+    .grid{grid-template-columns:repeat(3,1fr)} .card{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr" class="solid">
+  <div class="left">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Contacto</span>
+    <nav class="nav"><a href="#arabes" data-page="arabes">Árabes</a><a href="#disenador" data-page="disenador">Diseñador</a></nav>
+  </div>
+  <a href="#" class="logo"><img src="img/logo-fralux.png" alt="FRALUX"></a>
+  <div class="right">
+    <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+    <span style="display:flex;gap:8px;align-items:center"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="menu-txt">MENÚ</span></span>
+  </div>
+</header>
+
+
+
+<nav class="tabs" aria-label="Secciones">
+  <a href="#arabes" data-page="arabes">Fragancias árabes</a>
+  <a href="#disenador" data-page="disenador">Perfumes de diseñador</a>
+</nav>
+
+<main class="page" id="page-arabes">
+<section class="intro">
+  <div class="eyebrow">El arte del perfume árabe</div>
+  <h1>Fragancias que nacen del desierto y perduran en la piel</h1>
+  <p>Una selección de casas reconocidas como Lattafa, Armaf, Rasasi y Azzaro. Composiciones intensas de oud, azafrán, rosa y vainilla, con la proyección y duración que distinguen a la tradición árabe.</p>
+  <div class="ar">عطر يروي حكاية</div>
+</section>
+
+<div class="cat-wrap">
+<div class="toolbar" id="catalogo">
+  <div class="filters" id="filters"></div>
+  <div class="count" id="count"></div>
+</div>
+
+<section class="grid" id="grid"></section>
+</div>
+
+<section class="band">
+  <div class="tile">
+    <div class="visual v1"><span class="ar-big">عود</span></div>
+    <h4>El oud, oro líquido</h4>
+    <p>Resina del árbol de agar, apreciada desde hace siglos en Oriente Medio. Profunda, ahumada y animal: es el corazón de la perfumería árabe.</p>
+  </div>
+  <div class="tile">
+    <div class="visual v2"><div class="notes-list"><span>Azafrán</span><span>Rosa de Taif</span><span>Ámbar</span><span>Incienso</span><span>Dátil</span><span>Almizcle</span><span>Vainilla</span><span>Cardamomo</span></div></div>
+    <h4>Las notas de Arabia</h4>
+    <p>Ingredientes que definen el carácter oriental: especias cálidas, flores intensas y fondos resinosos que evolucionan durante horas.</p>
+  </div>
+</section>
+
+</main>
+
+<main class="page" id="page-disenador" hidden>
+<section class="intro">
+  <div class="eyebrow">Alta perfumería</div>
+  <h1>Perfumes de diseñador</h1>
+  <p>Las grandes casas de la moda y la perfumería internacional. Fragancias icónicas, originales y selladas.</p>
+</section>
+
+<div class="cat-wrap">
+<div class="toolbar" id="toolbar2">
+  <div class="filters" id="filters2"></div>
+  <div class="count" id="count2"></div>
+</div>
+
+<section class="grid" id="grid2"></section>
+</div>
+</main>
+
+
+<footer>
+  <div class="cols">
+    <div class="news">
+      <h5>Suscríbete</h5>
+      <p style="font-size:13px;color:#bbb;margin-bottom:14px">Recibe lanzamientos, decants y ediciones limitadas.</p>
+      <input type="email" placeholder="Correo electrónico">
+    </div>
+    <div><h5>Colección</h5><ul><li>Decants</li></ul></div>
+    <div><h5>Servicio</h5><ul><li>Envíos a todo México</li><li>Garantía de originalidad</li><li>Asesoría olfativa</li></ul></div>
+    <div><h5>Contacto</h5><ul><li>WhatsApp</li><li>Instagram</li><li>Correo</li></ul></div>
+  </div>
+  <div class="bottom">
+    <img class="flogo" src="img/logo-fralux-blanco.png" alt="FRALUX">
+    <div class="legal">© 2026 Fralux · Precios en MXN, sujetos a cambio sin previo aviso.</div>
+  </div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="shade" data-close></div>
+  <div class="panel">
+    <button class="close" data-close>×</button>
+    <div class="pimg" id="mImg"></div>
+    <div class="pbody">
+      <div class="eyebrow" id="mHouse"></div>
+      <h2 id="mName"></h2>
+      <div class="ar" id="mAr"></div>
+      <div class="price" id="mPrice"></div>
+      <div class="ref">Precio en MXN</div>
+      <p class="desc" id="mDesc"></p>
+      <div class="pyramid" id="mPyr"></div>
+      <div class="specs" id="mSpecs"></div>
+      <button class="cta">Consultar disponibilidad</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ======== DATOS DEL CATÁLOGO (edita precios y textos aquí) ======== */
+const P = [
+  {id:1, house:"Lattafa", name:"Khamrah", ar:"خمرة", gen:"Unisex", ml:100, price:800, fam:"Ámbar especiado",
+   top:"Canela, nuez moscada, bergamota", mid:"Dátiles, praliné, nardo", base:"Vainilla, haba tonka, benjuí",
+   desc:"Un gourmand cálido y envolvente: especias dulces y dátil sobre un fondo cremoso de vainilla. Ideal para noches frías.",
+   img:"img/khamrah.jpg", tag:"Más vendido"},
+  {id:2, house:"Lattafa", name:"Khamrah Qahwa", ar:"خمرة قهوة", gen:"Unisex", ml:100, price:900, fam:"Ámbar gourmand",
+   top:"Canela, cardamomo, jengibre", mid:"Praliné, frutas confitadas, flores blancas", base:"Café arábica, vainilla, haba tonka, benjuí, almizcle",
+   desc:"La versión con café de Khamrah: especias cálidas y café arábigo tostado sobre un fondo dulce y cremoso.",
+   img:"img/khamrah-qahwa.jpg", tag:"Nuevo"},
+  {id:3, house:"Armaf", name:"Odyssey Mega", ar:"أوديسي ميغا", gen:"Masculino", ml:100, price:1000, fam:"Aromático especiado",
+   top:"Toronja, bergamota, pimienta rosa", mid:"Lavanda, salvia, geranio", base:"Ámbar, vetiver, pachuli",
+   desc:"Edición limitada con funda de piel amarilla. Fresco y especiado, con energía para el día a día.",
+   img:"img/odyssey-mega.jpg", tag:"Edición limitada"},
+  {id:4, house:"Armaf", name:"Odyssey Aqua", ar:"أوديسي أكوا", gen:"Masculino", ml:100, price:1200, fam:"Acuático aromático",
+   top:"Notas acuáticas, toronja, menta", mid:"Lavanda, salvia", base:"Ambroxan, almizcle, maderas",
+   desc:"Frescura marina y cítrica en un frasco verde esmeralda. Perfecto para climas cálidos.",
+   img:"img/odyssey-aqua.jpg", tag:""},
+  {id:5, house:"Armaf", name:"Odyssey Mandarin Sky", ar:"أوديسي ماندرين سكاي", gen:"Masculino", ml:100, price:900, fam:"Ámbar afrutado",
+   top:"Mandarina, naranja, bergamota", mid:"Caramelo, salvia esclarea", base:"Haba tonka, vetiver, cedro",
+   desc:"Edición limitada con funda de piel azul. Mandarina jugosa y caramelo sobre un fondo de haba tonka: dulce y adictivo.",
+   img:"img/odyssey-mandarin-sky.jpg", tag:"Edición limitada"},
+  {id:6, house:"Rasasi", name:"Hawas for Him", ar:"هوس", gen:"Masculino", ml:100, price:900, fam:"Aromático acuático",
+   top:"Manzana, bergamota, limón, canela", mid:"Ciruela, cardamomo, flor de azahar", base:"Ámbar gris, almizcle, maderas, pachuli",
+   desc:"El clásico de Rasasi: fresco, frutal y acuático con un giro especiado. Gran proyección para climas cálidos.",
+   img:"img/hawas-for-him.jpg", tag:"Icono"},
+  {id:7, house:"Rasasi", name:"Hawas Elixir", ar:"هوس إليكسير", gen:"Masculino", ml:100, price:1100, fam:"Ámbar especiado",
+   top:"Manzana, bergamota, cardamomo", mid:"Canela, lavanda, flor de azahar", base:"Ámbar, vainilla, maderas",
+   desc:"La versión dorada y más intensa de Hawas: más cálida y especiada, pensada para la noche.",
+   img:"img/hawas-elixir.jpg", tag:"Nuevo"},
+  {id:8, house:"Rasasi", name:"Hawas Kobra", ar:"هوس كوبرا", gen:"Masculino", ml:100, price:1200, fam:"Amaderado especiado",
+   top:"Pimienta negra, toronja, bergamota", mid:"Lavanda, cuero, geranio", base:"Ámbar, cedro, almizcle",
+   desc:"Frasco negro mate y un carácter oscuro y magnético. Especias y maderas con un toque de cuero.",
+   img:"img/hawas-kobra.jpg", tag:""},
+  {id:9, house:"Rasasi", name:"Hawas Malibu", ar:"هوس ماليبو", gen:"Masculino", ml:100, price:1300, fam:"Acuático cítrico",
+   top:"Notas marinas, limón, bergamota", mid:"Salvia, lavanda, notas salinas", base:"Ambroxan, almizcle, maderas",
+   desc:"Inspirado en la costa: brisa marina y cítricos luminosos en un degradado azul océano.",
+   img:"img/hawas-malibu.jpg", tag:""},
+  {id:10, house:"Rasasi", name:"Hawas Tropical", ar:"هوس تروبيكال", gen:"Masculino", ml:100, price:1200, fam:"Afrutado tropical",
+   top:"Piña, mango, limón", mid:"Coco, flor de azahar, menta", base:"Almizcle, ámbar, maderas",
+   desc:"Jugoso y vibrante: frutas tropicales y frescura verde para el verano.",
+   img:"img/hawas-tropical.jpg", tag:""},
+  {id:11, house:"Rasasi", name:"Hawas Ice", ar:"هوس آيس", gen:"Masculino", ml:100, price:1100, fam:"Aromático helado",
+   top:"Manzana, limón, menta, acorde helado", mid:"Ciruela, cardamomo, flor de azahar", base:"Ámbar gris, almizcle, maderas",
+   desc:"Hawas con un efecto helado: la firma frutal del original, más fría y refrescante.",
+   img:"img/hawas-ice.jpg", tag:"Edición limitada"},
+  {id:12, house:"Azzaro", name:"The Most Wanted", gen:"Masculino", type:"Eau de Parfum Intense", ml:100, price:2300, fam:"Ámbar fougère",
+   top:"Cardamomo", mid:"Toffee", base:"Ámbar, maderas",
+   desc:"Intenso y adictivo: cardamomo especiado y toffee caramelizado sobre un fondo ambarado.",
+   img:"img/azzaro-the-most-wanted.jpg", tag:""},
+  {id:13, house:"Azzaro", name:"Forever Wanted", gen:"Masculino", type:"Eau de Parfum", ml:100, price:2300, fam:"Amaderado especiado",
+   top:"Bergamota, cardamomo", mid:"Lavanda, notas especiadas", base:"Haba tonka, sándalo, ámbar",
+   desc:"Edición dorada de la línea Wanted: especias cálidas y un fondo cremoso de haba tonka y sándalo.",
+   img:"img/azzaro-forever-wanted.jpg", tag:"Nuevo"}
+];
+
+/* ======== PERFUMES DE DISEÑADOR (agrega aquí: mismo formato que arriba, ids desde 101) ======== */
+const D = [
+  {id:101, house:"Dior", name:"Sauvage Parfum", gen:"Masculino", type:"Parfum", ml:100, price:3600, fam:"Amaderado ambarado",
+   top:"Mandarina, bergamota", mid:"Elemí, sándalo", base:"Haba tonka, olíbano, vainilla",
+   desc:"La versión más profunda y sofisticada de Sauvage: cítricos jugosos sobre sándalo cremoso y vainilla.",
+   img:"img/dior-sauvage-parfum.jpg", tag:"Icono"},
+  {id:102, house:"Yves Saint Laurent", name:"MYSLF", gen:"Masculino", type:"Eau de Parfum", ml:100, price:2800, fam:"Floral amaderado",
+   top:"Bergamota", mid:"Flor de azahar", base:"Maderas ambaradas, pachuli",
+   desc:"Una firma moderna y luminosa: flor de azahar sobre un fondo amaderado limpio y elegante.",
+   img:"img/ysl-myslf.jpg", tag:"Nuevo"},
+  {id:103, house:"Yves Saint Laurent", name:"Y", gen:"Masculino", type:"Eau de Parfum", ml:100, price:2800, fam:"Aromático fougère",
+   top:"Manzana, jengibre, bergamota", mid:"Salvia, bayas de enebro, geranio", base:"Ámbar, haba tonka, cedro, vetiver, olíbano",
+   desc:"Fresco y oscuro a la vez: manzana y salvia sobre un fondo ambarado. Versátil para día y noche.",
+   img:"img/ysl-y-edp.jpg", tag:""},
+  {id:104, house:"Valentino", name:"Uomo Born in Roma", gen:"Masculino", type:"Eau de Toilette", ml:100, price:3300, fam:"Amaderado aromático",
+   top:"Sal mineral, hoja de violeta", mid:"Salvia, jengibre", base:"Vetiver, maderas ahumadas",
+   desc:"Moderno y urbano: acorde mineral y salvia sobre vetiver ahumado.",
+   img:"img/valentino-born-in-roma.jpg", tag:""},
+  {id:115, house:"Valentino", name:"Uomo Born in Roma Intense", gen:"Masculino", type:"Eau de Parfum Intense", ml:100, price:3300, fam:"Ámbar aromático",
+   top:"Lavanda", mid:"Vainilla Bourbon", base:"Vetiver",
+   desc:"La versión más intensa y oscura de Born in Roma: vainilla y lavanda sobre un fondo de vetiver.",
+   img:"img/valentino-born-in-roma-intense.jpg", tag:"Nuevo"},
+  {id:105, house:"Valentino", name:"Uomo Born in Roma Green Stravaganza", gen:"Masculino", type:"Eau de Toilette", ml:100, price:2800, fam:"Aromático verde",
+   top:"Bergamota, notas verdes", mid:"Salvia, pimienta", base:"Vetiver, cedro",
+   desc:"La cara más fresca y verde de Born in Roma, con un fondo amaderado.",
+   img:"img/valentino-green-stravaganza.jpg", tag:""},
+  {id:106, house:"Emporio Armani", name:"Stronger With You", gen:"Masculino", type:"Eau de Toilette", ml:100, price:2300, fam:"Ámbar fougère",
+   top:"Cardamomo, pimienta rosa, hoja de violeta", mid:"Salvia, melón", base:"Castaña, vainilla, cedro, ámbar",
+   desc:"Cálido y cercano: castaña tostada y vainilla con un toque especiado.",
+   img:"img/armani-swy.jpg", tag:""},
+  {id:107, house:"Emporio Armani", name:"Stronger With You Intensely", gen:"Masculino", type:"Eau de Parfum", ml:100, price:2700, fam:"Ámbar especiado",
+   top:"Pimienta rosa, enebro, mandarina", mid:"Toffee, canela, lavanda", base:"Vainilla, ámbar, haba tonka, gamuza",
+   desc:"La versión más dulce e intensa: toffee y canela sobre vainilla. Ideal para noches frías.",
+   img:"img/armani-swy-intensely.jpg", tag:""},
+  {id:108, house:"Giorgio Armani", name:"Acqua di Giò Profondo", gen:"Masculino", type:"Eau de Parfum", ml:125, price:3200, fam:"Acuático aromático",
+   top:"Notas marinas, bergamota, mandarina verde", mid:"Romero, lavanda, ciprés", base:"Pachuli, almizcle, ámbar",
+   desc:"Frescura marina profunda con un fondo mineral y amaderado. Un clásico de verano.",
+   img:"img/acqua-di-gio-profondo.jpg", tag:""},
+  {id:109, house:"Versace", name:"Eros", gen:"Masculino", type:"Eau de Toilette", ml:100, price:2300, fam:"Aromático fougère",
+   top:"Menta, manzana verde, limón", mid:"Haba tonka, ambroxan, geranio", base:"Vainilla, vetiver, musgo de roble, cedro",
+   desc:"Menta fresca y vainilla en un perfil enérgico y seductor.",
+   img:"img/versace-eros.jpg", tag:""},
+  {id:110, house:"Versace", name:"Eros Flame", gen:"Masculino", type:"Eau de Parfum", ml:100, price:2300, fam:"Amaderado especiado",
+   top:"Mandarina, limón, pimienta negra, romero", mid:"Rosa, pimienta", base:"Vainilla, haba tonka, sándalo, pachuli",
+   desc:"Cítricos y pimienta sobre un fondo cálido de vainilla y maderas.",
+   img:"img/versace-eros-flame.jpg", tag:""},
+  {id:111, house:"Jean Paul Gaultier", name:"Le Male Le Parfum", gen:"Masculino", type:"Eau de Parfum Intense", ml:125, price:2700, fam:"Ámbar fougère",
+   top:"Cardamomo", mid:"Lavanda, iris", base:"Vainilla, maderas",
+   desc:"Elegante y cálido: lavanda e iris envueltos en vainilla.",
+   img:"img/jpg-le-male-le-parfum.jpg", tag:""},
+  {id:112, house:"Jean Paul Gaultier", name:"Le Male Elixir", gen:"Masculino", type:"Parfum", ml:125, price:2500, fam:"Ámbar fougère",
+   top:"Lavanda, menta", mid:"Vainilla, benjuí", base:"Haba tonka, tabaco, miel",
+   desc:"La versión más intensa de Le Male: miel, tabaco y vainilla con gran duración.",
+   img:"img/jpg-le-male-elixir.jpg", tag:""},
+  {id:113, house:"Jean Paul Gaultier", name:"Le Beau Le Parfum", gen:"Masculino", type:"Eau de Parfum Intense", ml:125, price:3000, fam:"Amaderado ambarado",
+   top:"Piña, iris, ciprés", mid:"Coco", base:"Haba tonka, sándalo, ámbar gris",
+   desc:"Tropical y cremoso: piña y coco sobre maderas suaves.",
+   img:"img/jpg-le-beau-le-parfum.jpg", tag:""},
+  {id:114, house:"Paco Rabanne", name:"Invictus Parfum", gen:"Masculino", type:"Parfum", ml:100, price:2000, fam:"Amaderado aromático",
+   top:"Bergamota, pimienta", mid:"Lavanda, salvia", base:"Ámbar, vainilla, maderas",
+   desc:"Intenso y magnético, la versión más profunda de Invictus.",
+   img:"img/invictus-parfum.jpg", tag:""}
+];
+
+/* ======== Frascos en SVG ======== */
+function bottle(p, uid){
+  const g=p.glass, c=p.cap, id="g"+uid;
+  const defs=`<defs>
+    <linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${g}" stop-opacity=".95"/><stop offset=".45" stop-color="${g}" stop-opacity=".7"/><stop offset=".55" stop-color="#fff" stop-opacity=".35"/><stop offset=".65" stop-color="${g}" stop-opacity=".8"/><stop offset="1" stop-color="${g}"/></linearGradient>
+    <linearGradient id="${id}c" x1="0" x2="1"><stop offset="0" stop-color="${c}"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>`;
+  const label=`<text x="100" y="SY" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="11" letter-spacing="3" fill="#fff" opacity=".85">${p.house.toUpperCase()}</text>`;
+  let body="";
+  switch(p.shape){
+    case "square": body=`<rect x="78" y="40" width="44" height="34" rx="3" fill="url(#${id}c)"/><rect x="88" y="72" width="24" height="12" fill="${c}"/>
+      <rect x="40" y="84" width="120" height="150" rx="10" fill="url(#${id})"/>${label.replace("SY","170")}`;break;
+    case "tall": body=`<rect x="80" y="18" width="40" height="58" rx="2" fill="url(#${id}c)"/><rect x="90" y="74" width="20" height="10" fill="${c}"/>
+      <rect x="52" y="84" width="96" height="156" rx="4" fill="url(#${id})"/>${label.replace("SY","176")}`;break;
+    case "round": body=`<ellipse cx="100" cy="50" rx="28" ry="26" fill="url(#${id}c)"/><rect x="90" y="72" width="20" height="16" fill="${c}"/>
+      <ellipse cx="100" cy="166" rx="74" ry="76" fill="url(#${id})"/>${label.replace("SY","170")}`;break;
+    case "slim": body=`<rect x="86" y="14" width="28" height="66" rx="14" fill="url(#${id}c)"/>
+      <path d="M62 84h76l6 156H56z" fill="url(#${id})"/>${label.replace("SY","176")}`;break;
+    case "faceted": body=`<path d="M100 10l22 28-22 38-22-38z" fill="url(#${id}c)"/><rect x="90" y="74" width="20" height="12" fill="${c}"/>
+      <path d="M70 86h60l30 40v78l-30 36H70l-30-36v-78z" fill="url(#${id})"/>
+      <path d="M70 86l-30 40M130 86l30 40M70 240l-30-36M130 240l30-36" stroke="#fff" stroke-opacity=".25"/>${label.replace("SY","176")}`;break;
+  }
+  return `<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">${defs}${body}</svg>`;
+}
+
+const fmt = n => n==null ? "Consultar precio" : "$ " + n.toLocaleString("es-MX") + ".00";
+const grid=document.getElementById("grid"), count=document.getElementById("count");
+const heart='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+
+function cardsHTML(list, f){
+  return list.map(p=>`
+    <article class="card${p.feature&&f==="todos"?" feature":""}" data-id="${p.id}">
+      ${p.tag?`<span class="tag">${p.tag}</span>`:""}
+      <button class="fav" aria-label="Favorito">${heart}</button>
+      <div class="img">${p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy">`:bottle(p,"c"+p.id)}</div>
+      <div class="info">
+        <div class="house">${p.house}</div>
+        <h3>${p.name}</h3>
+        <div class="price">${fmt(p.price)}</div>
+      </div>
+    </article>`).join("");
+}
+
+/* Pinta el fondo de cada foto con el color de su borde para que no se note el recuadro */
+function blendBg(img){
+  const go=()=>{try{const c=document.createElement("canvas");c.width=1;c.height=3;const x=c.getContext("2d");
+    const W=img.naturalWidth,H=img.naturalHeight;
+    x.drawImage(img,3,3,2,2,0,0,1,1); x.drawImage(img,3,H*0.5,2,2,0,1,1,1); x.drawImage(img,3,H-6,2,2,0,2,1,1);
+    const d=x.getImageData(0,0,1,3).data, col=i=>`rgb(${d[i]},${d[i+1]},${d[i+2]})`;
+    img.parentElement.style.background=`linear-gradient(180deg,${col(0)},${col(4)} 50%,${col(8)})`;}catch(e){}};
+  img.complete?go():img.addEventListener("load",go,{once:true});
+}
+const blendAll=root=>root.querySelectorAll("img").forEach(blendBg);
+
+/* Crea un catálogo (cuadrícula + filtros por marca generados automáticamente) */
+function setupCatalog(list, gridEl, filtersEl, countEl, buildFilters){
+  const render=f=>{
+    const items = f==="todos" ? list : list.filter(p=>p.house===f);
+    gridEl.innerHTML = items.length ? cardsHTML(items,f)
+      : `<div class="empty"><div class="eyebrow">Próximamente</div><h3>Nuevas fragancias en camino</h3><p>Pregunta por disponibilidad de tu perfume favorito.</p></div>`;
+    countEl.textContent = items.length ? items.length + (items.length===1?" fragancia":" fragancias") : "";
+    
+  };
+  if(buildFilters){
+    const houses=[...new Set(list.map(p=>p.house))];
+    filtersEl.innerHTML=`<button class="active" data-f="todos">Todos</button>`+houses.map(h=>`<button data-f="${h}">${h}</button>`).join("");
+  }
+  filtersEl.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    filtersEl.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));
+    render(b.dataset.f);
+  });
+  gridEl.addEventListener("click",e=>{
+    const fav=e.target.closest(".fav"); if(fav){fav.classList.toggle("on");return;}
+    const card=e.target.closest(".card"); if(!card) return;
+    openModal(list.find(x=>x.id==card.dataset.id));
+  });
+  render("todos");
+}
+
+const modal=document.getElementById("modal");
+function openModal(p){
+  mImg.innerHTML=p.img?`<img src="${p.img}" alt="${p.name}">`:bottle(p,"m"); mHouse.textContent=p.house; mName.textContent=p.name; mAr.textContent=p.ar||"";
+  mPrice.textContent=fmt(p.price); document.querySelector("#modal .ref").style.display=p.price==null?"none":""; mDesc.textContent=p.desc;
+  mPyr.innerHTML=`<div><b>Salida</b><span>${p.top}</span></div><div><b>Corazón</b><span>${p.mid}</span></div><div><b>Fondo</b><span>${p.base}</span></div>`;
+  mSpecs.innerHTML=`<span>${p.gen}</span><span>${p.type||"Eau de Parfum"}</span><span>${p.ml} ml</span><span>${p.fam}</span>`;
+  modal.classList.add("open"); document.body.style.overflow="hidden";
+}
+/* Muestra una sola sección a la vez (Árabes o Diseñador) */
+function showPage(){
+  const page = location.hash==="#disenador" ? "disenador" : "arabes";
+  document.querySelectorAll(".page").forEach(p=>p.hidden = p.id!=="page-"+page);
+  document.querySelectorAll("[data-page]").forEach(a=>a.classList.toggle("active", a.dataset.page===page));
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange", showPage);
+showPage();
+
+setupCatalog(P, document.getElementById("grid"), document.getElementById("filters"), document.getElementById("count"), true);
+if(!D.length) document.getElementById("toolbar2").style.display="none";
+setupCatalog(D, document.getElementById("grid2"), document.getElementById("filters2"), document.getElementById("count2"), true);
+modal.addEventListener("click",e=>{ if(e.target.hasAttribute("data-close")){modal.classList.remove("open");document.body.style.overflow="";} });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){modal.classList.remove("open");document.body.style.overflow="";} });
+
+const hdr=document.getElementById("hdr");
+
+</script>
+</body>
+</html>
