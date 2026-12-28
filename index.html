@@ -74,6 +74,16 @@
   .intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.5vw,54px);line-height:1.08;margin:18px 0 22px}
   .intro p{color:#444;line-height:1.75;font-size:15px;font-weight:300}
   .intro .ar{font-family:"Amiri",serif;font-size:22px;color:var(--gold);margin-top:22px}
+  /* Banner con imagen detrás del eslogan (sección árabe) */
+  .hero-banner{position:relative;margin-top:0;min-height:560px;display:flex;align-items:center;justify-content:center;
+    background:url("img/banner-arabes.jpg") center/cover no-repeat;color:#fff}
+  .hero-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000004d 0%,#00000080 55%,#000000a6 100%)}
+  .hero-banner .intro{position:relative;padding:90px 24px}
+  .hero-banner .eyebrow{color:#f1dcb4}
+  .hero-banner .intro h1{text-shadow:0 2px 18px #0008}
+  .hero-banner .intro p{color:#f3ece2;text-shadow:0 1px 10px #0009}
+  .hero-banner .intro .ar{color:#f0c98a}
+  @media (max-width:640px){ .hero-banner{min-height:460px} .hero-banner .intro{padding:70px 20px} }
 
   /* ---------- Filters ---------- */
   .toolbar{position:sticky;top:88px;z-index:20;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 48px;height:58px}
@@ -220,12 +230,14 @@
 </nav>
 
 <main class="page" id="page-arabes">
+<div class="hero-banner" role="img" aria-label="Khamrah, Hawas Malibu y Odyssey Mandarin Sky en el desierto">
 <section class="intro">
   <div class="eyebrow">El arte del perfume árabe</div>
   <h1>Fragancias que nacen del desierto y perduran en la piel</h1>
   <p>Una selección de casas reconocidas como Lattafa, Armaf y Rasasi. Composiciones intensas de oud, azafrán, rosa y vainilla, con la proyección y duración que distinguen a la tradición árabe.</p>
   <div class="ar">عطر يروي حكاية</div>
 </section>
+</div>
 
 <div class="cat-wrap">
 <div class="toolbar" id="catalogo">
