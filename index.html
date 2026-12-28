@@ -268,6 +268,23 @@
 </div>
 </main>
 
+<main class="page" id="page-nicho" hidden>
+<section class="intro">
+  <div class="eyebrow">Perfumería de autor</div>
+  <h1>Perfumes de nicho</h1>
+  <p>Casas independientes de alta perfumería. Composiciones exclusivas, ingredientes excepcionales y producción limitada.</p>
+</section>
+
+<div class="cat-wrap">
+<div class="toolbar" id="toolbar3">
+  <div class="filters" id="filters3"></div>
+  <div class="count" id="count3"></div>
+</div>
+
+<section class="grid" id="grid3"></section>
+</div>
+</main>
+
 
 <footer>
   <div class="cols">
@@ -295,6 +312,7 @@
     <div class="big">
       <a href="#arabes">Fragancias árabes</a>
       <a href="#disenador">Perfumes de diseñador</a>
+      <a href="#nicho">Perfumes de nicho</a>
       <button data-search>Buscar una fragancia</button>
     </div>
     <div class="small">
@@ -462,6 +480,10 @@ const D = [
    img:"img/azzaro-forever-wanted.jpg", tag:"Nuevo"}
 ];
 
+/* ======== PERFUMES DE NICHO (agrega aquí: mismo formato, ids desde 201) ======== */
+const N = [
+];
+
 /* ======== Frascos en SVG ======== */
 function bottle(p, uid){
   const g=p.glass, c=p.cap, id="g"+uid;
@@ -543,7 +565,7 @@ function setupCatalog(list, gridEl, filtersEl, countEl, buildFilters){
 
 const modal=document.getElementById("modal");
 /* ======== Buscador ======== */
-const ALL=[...P.map(p=>({...p,sec:"Árabe"})),...D.map(p=>({...p,sec:"Diseñador"}))];
+const ALL=[...P.map(p=>({...p,sec:"Árabe"})),...D.map(p=>({...p,sec:"Diseñador"})),...N.map(p=>({...p,sec:"Nicho"}))];
 const norm=t=>(t||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const search=document.getElementById("search"), q=document.getElementById("q"),
       sGrid=document.getElementById("searchGrid"), sInfo=document.getElementById("searchInfo");
@@ -573,7 +595,7 @@ function openModal(p){
 }
 /* Muestra una sola sección a la vez (Árabes o Diseñador) */
 function showPage(){
-  const page = location.hash==="#disenador" ? "disenador" : "arabes";
+  const page = location.hash==="#disenador" ? "disenador" : location.hash==="#nicho" ? "nicho" : "arabes";
   document.querySelectorAll(".page").forEach(p=>p.hidden = p.id!=="page-"+page);
   document.querySelectorAll("[data-page]").forEach(a=>a.classList.toggle("active", a.dataset.page===page));
   window.scrollTo(0,0);
@@ -584,6 +606,8 @@ showPage();
 setupCatalog(P, document.getElementById("grid"), document.getElementById("filters"), document.getElementById("count"), true);
 if(!D.length) document.getElementById("toolbar2").style.display="none";
 setupCatalog(D, document.getElementById("grid2"), document.getElementById("filters2"), document.getElementById("count2"), true);
+if(!N.length) document.getElementById("toolbar3").style.display="none";
+setupCatalog(N, document.getElementById("grid3"), document.getElementById("filters3"), document.getElementById("count3"), true);
 modal.addEventListener("click",e=>{ if(e.target.hasAttribute("data-close")){modal.classList.remove("open");document.body.style.overflow=search.hidden?"":"hidden";} });
 document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; if(!menu.hidden){closeMenu();return;} if(modal.classList.contains("open")){modal.classList.remove("open");document.body.style.overflow=search.hidden?"":"hidden";} else if(!search.hidden) closeSearch(); });
 
@@ -592,7 +616,7 @@ const menu=document.getElementById("menu");
 function openMenu(){ menu.hidden=false; document.body.style.overflow="hidden"; }
 function closeMenu(){ menu.hidden=true; document.body.style.overflow=""; }
 document.getElementById("openMenu").addEventListener("click",openMenu);
-const brandPage={}; P.forEach(p=>brandPage[p.house]??="arabes"); D.forEach(p=>brandPage[p.house]??="disenador");
+const brandPage={}; P.forEach(p=>brandPage[p.house]??="arabes"); D.forEach(p=>brandPage[p.house]??="disenador"); N.forEach(p=>brandPage[p.house]??="nicho");
 document.getElementById("menuBrands").innerHTML=Object.keys(brandPage).map(h=>`<button data-brand="${h}">${h}</button>`).join("");
 function goPage(page){ if(location.hash!=="#"+page) location.hash=page; else window.scrollTo(0,0); }
 menu.addEventListener("click",e=>{
@@ -601,7 +625,7 @@ menu.addEventListener("click",e=>{
   if(t.tagName==="A"){ e.preventDefault(); closeMenu(); goPage(t.getAttribute("href").slice(1)); return; }
   closeMenu();
   if(t.dataset.brand){ const page=brandPage[t.dataset.brand]; goPage(page);
-    const fl=document.getElementById(page==="arabes"?"filters":"filters2");
+    const fl=document.getElementById({arabes:"filters",disenador:"filters2",nicho:"filters3"}[page]);
     fl.querySelector(`[data-f="${CSS.escape(t.dataset.brand)}"]`)?.click(); }
   else if(t.dataset.tag){ openSearch(); q.value=t.dataset.tag; runSearch(); }
   else if(t.hasAttribute("data-search")) openSearch();
