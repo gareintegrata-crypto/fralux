@@ -268,6 +268,23 @@
 </div>
 </main>
 
+<main class="page" id="page-replicas" hidden>
+<section class="intro">
+  <div class="eyebrow">Selección especial</div>
+  <h1>Réplicas AAA</h1>
+  <p>Fragancias de alta calidad con la presentación y el aroma de las grandes casas.</p>
+</section>
+
+<div class="cat-wrap">
+<div class="toolbar" id="toolbar3">
+  <div class="filters" id="filters3"></div>
+  <div class="count" id="count3"></div>
+</div>
+
+<section class="grid" id="grid3"></section>
+</div>
+</main>
+
 
 <footer>
   <div class="cols">
@@ -295,6 +312,7 @@
     <div class="big">
       <a href="#arabes">Fragancias árabes</a>
       <a href="#disenador">Perfumes de diseñador</a>
+      <button data-secret>Réplicas AAA</button>
       <button data-search>Buscar una fragancia</button>
     </div>
     <div class="small">
@@ -462,6 +480,10 @@ const D = [
    img:"img/azzaro-forever-wanted.jpg", tag:"Nuevo"}
 ];
 
+/* ======== RÉPLICAS AAA (agrega aquí: mismo formato, ids desde 201). Solo se ven desde el menú ======== */
+const R = [
+];
+
 /* ======== Frascos en SVG ======== */
 function bottle(p, uid){
   const g=p.glass, c=p.cap, id="g"+uid;
@@ -572,18 +594,23 @@ function openModal(p){
   modal.classList.add("open"); document.body.style.overflow="hidden";
 }
 /* Muestra una sola sección a la vez (Árabes o Diseñador) */
+let secret=false; /* true solo cuando se entra a Réplicas AAA desde el menú */
 function showPage(){
-  const page = location.hash==="#disenador" ? "disenador" : "arabes";
+  const page = secret ? "replicas" : (location.hash==="#disenador" ? "disenador" : "arabes");
   document.querySelectorAll(".page").forEach(p=>p.hidden = p.id!=="page-"+page);
   document.querySelectorAll("[data-page]").forEach(a=>a.classList.toggle("active", a.dataset.page===page));
   window.scrollTo(0,0);
 }
-addEventListener("hashchange", showPage);
+addEventListener("hashchange", ()=>{ secret=false; showPage(); });
+/* Pestañas y enlaces normales siempre sacan de Réplicas, aunque la dirección no cambie */
+document.querySelectorAll("a[data-page]").forEach(a=>a.addEventListener("click",()=>{ if(secret && location.hash==="#"+a.dataset.page){ secret=false; showPage(); } }));
 showPage();
 
 setupCatalog(P, document.getElementById("grid"), document.getElementById("filters"), document.getElementById("count"), true);
 if(!D.length) document.getElementById("toolbar2").style.display="none";
 setupCatalog(D, document.getElementById("grid2"), document.getElementById("filters2"), document.getElementById("count2"), true);
+if(!R.length) document.getElementById("toolbar3").style.display="none";
+setupCatalog(R, document.getElementById("grid3"), document.getElementById("filters3"), document.getElementById("count3"), true);
 modal.addEventListener("click",e=>{ if(e.target.hasAttribute("data-close")){modal.classList.remove("open");document.body.style.overflow=search.hidden?"":"hidden";} });
 document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; if(!menu.hidden){closeMenu();return;} if(modal.classList.contains("open")){modal.classList.remove("open");document.body.style.overflow=search.hidden?"":"hidden";} else if(!search.hidden) closeSearch(); });
 
@@ -594,7 +621,7 @@ function closeMenu(){ menu.hidden=true; document.body.style.overflow=""; }
 document.getElementById("openMenu").addEventListener("click",openMenu);
 const brandPage={}; P.forEach(p=>brandPage[p.house]??="arabes"); D.forEach(p=>brandPage[p.house]??="disenador");
 document.getElementById("menuBrands").innerHTML=Object.keys(brandPage).map(h=>`<button data-brand="${h}">${h}</button>`).join("");
-function goPage(page){ if(location.hash!=="#"+page) location.hash=page; else window.scrollTo(0,0); }
+function goPage(page){ if(location.hash!=="#"+page) location.hash=page; else { secret=false; showPage(); } }
 menu.addEventListener("click",e=>{
   const t=e.target.closest("[data-mclose],a,button"); if(!t) return;
   if(t.hasAttribute("data-mclose")){ closeMenu(); return; }
@@ -604,6 +631,7 @@ menu.addEventListener("click",e=>{
     const fl=document.getElementById(page==="arabes"?"filters":"filters2");
     fl.querySelector(`[data-f="${CSS.escape(t.dataset.brand)}"]`)?.click(); }
   else if(t.dataset.tag){ openSearch(); q.value=t.dataset.tag; runSearch(); }
+  else if(t.hasAttribute("data-secret")){ secret=true; showPage(); }
   else if(t.hasAttribute("data-search")) openSearch();
   else if(t.dataset.goto) document.querySelector(t.dataset.goto).scrollIntoView({behavior:"smooth"});
 });
