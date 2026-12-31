@@ -24,6 +24,8 @@
   header{position:fixed;inset:0 0 auto 0;height:88px;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 48px;transition:background .35s,color .35s,border-color .35s;color:#fff;border-bottom:1px solid transparent}
   header.solid{background:#fff;color:var(--ink);border-color:var(--line)}
   header .left{font-size:13px;font-weight:500;display:flex;gap:8px;align-items:center}
+  header .contact-link{display:flex;gap:8px;align-items:center}
+  header .contact-link:hover span{text-decoration:underline;text-underline-offset:4px}
   header .nav{display:flex;gap:22px;margin-left:30px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
   header .nav a:hover{text-decoration:underline;text-underline-offset:4px}
   .empty{grid-column:1/-1;background:var(--card);padding:90px 24px;text-align:center}
@@ -211,7 +213,7 @@
 
 <header id="hdr" class="solid">
   <div class="left">
-    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Contacto</span>
+    <a class="contact-link" href="https://www.instagram.com/fralux_mx/" target="_blank" rel="noopener" aria-label="Contacto en Instagram @fralux_mx"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Contacto</span></a>
     <nav class="nav"><a href="#arabes" data-page="arabes">Árabes</a><a href="#disenador" data-page="disenador">Diseñador</a></nav>
   </div>
   <a href="#" class="logo"><img src="img/logo-fralux.png" alt="FRALUX"></a>
@@ -283,24 +285,6 @@
 </div>
 </main>
 
-<main class="page" id="page-nicho" hidden>
-<div class="hero-banner" style="background-image:url('img/banner-nicho.jpg')" role="img" aria-label="Xerjoff Naxos y Creed Aventus frente a un lago entre montañas">
-<section class="intro">
-  <div class="eyebrow">Perfumería de autor</div>
-  <h1>Perfumes de nicho</h1>
-  <p>Casas independientes de alta perfumería. Composiciones exclusivas, ingredientes excepcionales y producción limitada. </p>
-</section>
-</div>
-
-<div class="cat-wrap">
-<div class="toolbar" id="toolbar3">
-  <div class="filters" id="filters3"></div>
-  <div class="count" id="count3"></div>
-</div>
-
-<section class="grid" id="grid3"></section>
-</div>
-</main>
 
 
 <footer>
@@ -329,7 +313,6 @@
     <div class="big">
       <a href="#arabes">Fragancias árabes</a>
       <a href="#disenador">Perfumes de diseñador</a>
-      <a href="#nicho">Perfumes de nicho</a>
       <button data-search>Buscar una fragancia</button>
     </div>
     <div class="small">
@@ -496,46 +479,6 @@ const D = [
    img:"img/azzaro-forever-wanted.jpg", tag:"Nuevo"}
 ];
 
-/* ======== REPLICAS AAA (agrega aquí: mismo formato, ids desde 201) ======== */
-const N = [
-  {id:201, house:"Xerjoff", name:"Naxos", gen:"Unisex", type:"Eau de Parfum", ml:100, price:7500, fam:"Ámbar aromático",
-   top:"Lavanda, bergamota, limón", mid:"Miel, canela, jazmín", base:"Hoja de tabaco, haba tonka, vainilla",
-   desc:"De la colección 1861: lavanda y miel sobre un fondo cálido de tabaco y vainilla. Elegante y envolvente.",
-   img:"img/xerjoff-naxos.jpg", tag:"Icono"},
-  {id:202, house:"Xerjoff", name:"Coro", gen:"Unisex", type:"Eau de Parfum", ml:100, price:6000, fam:"Floral afrutado",
-   top:"Frutos rojos, bergamota", mid:"Rosa, flores blancas", base:"Almizcle, ámbar, maderas",
-   desc:"Un frasco rojo vibrante de la línea V de Xerjoff: luminoso, frutal y floral.",
-   img:"img/xerjoff-coro.jpg", tag:""},
-  {id:203, house:"Xerjoff", name:"Erba Gold", gen:"Unisex", type:"Eau de Parfum", ml:100, price:6000, fam:"Ámbar afrutado",
-   top:"Naranja, limón, jengibre", mid:"Pera, melón, canela", base:"Ámbar, almizcle, vainilla",
-   desc:"La versión dorada de Erba: cítricos y fruta jugosa sobre un fondo ambarado y cálido.",
-   img:"img/xerjoff-erba-gold.jpg", tag:""},
-  {id:204, house:"Xerjoff", name:"Erba Pura", gen:"Unisex", type:"Eau de Parfum", ml:100, price:6100, fam:"Ámbar afrutado",
-   top:"Naranja de Sicilia, bergamota de Calabria, limón", mid:"Frutas mediterráneas", base:"Almizcle blanco, vainilla de Madagascar, ámbar",
-   desc:"Uno de los grandes éxitos de Xerjoff: fruta mediterránea luminosa sobre almizcle y vainilla. Gran proyección.",
-   img:"img/xerjoff-erba-pura.jpg", tag:"Más vendido"},
-  {id:205, house:"Xerjoff", name:"Perseveranza", gen:"Unisex", type:"Eau de Parfum", ml:100, price:10500, fam:"Aromático verde",
-   top:"Notas cítricas, notas verdes", mid:"Notas aromáticas", base:"Maderas, almizcle",
-   desc:"De la colaboración Xerjoff × Automobili Lamborghini: frasco negro y verde con carácter fresco y enérgico.",
-   img:"img/xerjoff-perseveranza.jpg", tag:"Edición especial"},
-  {id:206, house:"Xerjoff", name:"Fierezza", gen:"Unisex", type:"Eau de Parfum", ml:100, price:9500, fam:"Ámbar especiado",
-   top:"Especias", mid:"Notas ambarinas", base:"Maderas, cuero",
-   desc:"De la colaboración Xerjoff × Automobili Lamborghini: cálido e intenso, en un frasco negro y ámbar.",
-   img:"img/xerjoff-fierezza.jpg", tag:"Edición especial"},
-  {id:207, house:"Xerjoff", name:"Avanguardia", gen:"Unisex", type:"Eau de Parfum", ml:100, price:10500, fam:"Aromático fresco",
-   top:"Notas cítricas", mid:"Notas aromáticas", base:"Maderas, ámbar",
-   desc:"De la colaboración Xerjoff × Automobili Lamborghini: moderno y fresco, en un frasco negro y azul.",
-   img:"img/xerjoff-avanguardia.jpg", tag:"Edición especial"},
-  {id:208, house:"Creed", name:"Aventus", gen:"Masculino", type:"Eau de Parfum", ml:100, price:15000, fam:"Chipre afrutado",
-   top:"Piña, bergamota, grosella negra, manzana", mid:"Abedul, pachuli, jazmín, rosa", base:"Almizcle, musgo de roble, ámbar gris, vainilla",
-   desc:"El icono de Creed: piña jugosa y abedul ahumado sobre musgo y almizcle. Un clásico de la perfumería de nicho.",
-   img:"img/creed-aventus.jpg", tag:"Icono"},
-  {id:209, house:"Creed", name:"Millésime Impérial", gen:"Unisex", type:"Eau de Parfum", ml:100, price:12000, fam:"Cítrico acuático",
-   top:"Bergamota, limón, mandarina", mid:"Sal marina, iris", base:"Almizcle, maderas",
-   desc:"Frasco dorado y aroma luminoso: cítricos frescos y sal marina sobre un fondo de almizcle.",
-   img:"img/creed-millesime-imperial.jpg", tag:""}
-];
-
 /* ======== Frascos en SVG ======== */
 function bottle(p, uid){
   const g=p.glass, c=p.cap, id="g"+uid;
@@ -617,7 +560,7 @@ function setupCatalog(list, gridEl, filtersEl, countEl, buildFilters){
 
 const modal=document.getElementById("modal");
 /* ======== Buscador ======== */
-const ALL=[...P.map(p=>({...p,sec:"Árabe"})),...D.map(p=>({...p,sec:"Diseñador"})),...N.map(p=>({...p,sec:"Nicho"}))];
+const ALL=[...P.map(p=>({...p,sec:"Árabe"})),...D.map(p=>({...p,sec:"Diseñador"}))];
 const norm=t=>(t||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const search=document.getElementById("search"), q=document.getElementById("q"),
       sGrid=document.getElementById("searchGrid"), sInfo=document.getElementById("searchInfo");
@@ -647,7 +590,7 @@ function openModal(p){
 }
 /* Muestra una sola sección a la vez (Árabes o Diseñador) */
 function showPage(){
-  const page = location.hash==="#disenador" ? "disenador" : location.hash==="#nicho" ? "nicho" : "arabes";
+  const page = location.hash==="#disenador" ? "disenador" : "arabes";
   document.querySelectorAll(".page").forEach(p=>p.hidden = p.id!=="page-"+page);
   document.querySelectorAll("[data-page]").forEach(a=>a.classList.toggle("active", a.dataset.page===page));
   window.scrollTo(0,0);
@@ -658,8 +601,6 @@ showPage();
 setupCatalog(P, document.getElementById("grid"), document.getElementById("filters"), document.getElementById("count"), true);
 if(!D.length) document.getElementById("toolbar2").style.display="none";
 setupCatalog(D, document.getElementById("grid2"), document.getElementById("filters2"), document.getElementById("count2"), true);
-if(!N.length) document.getElementById("toolbar3").style.display="none";
-setupCatalog(N, document.getElementById("grid3"), document.getElementById("filters3"), document.getElementById("count3"), true);
 modal.addEventListener("click",e=>{ if(e.target.hasAttribute("data-close")){modal.classList.remove("open");document.body.style.overflow=search.hidden?"":"hidden";} });
 document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; if(!menu.hidden){closeMenu();return;} if(modal.classList.contains("open")){modal.classList.remove("open");document.body.style.overflow=search.hidden?"":"hidden";} else if(!search.hidden) closeSearch(); });
 
@@ -668,7 +609,7 @@ const menu=document.getElementById("menu");
 function openMenu(){ menu.hidden=false; document.body.style.overflow="hidden"; }
 function closeMenu(){ menu.hidden=true; document.body.style.overflow=""; }
 document.getElementById("openMenu").addEventListener("click",openMenu);
-const brandPage={}; P.forEach(p=>brandPage[p.house]??="arabes"); D.forEach(p=>brandPage[p.house]??="disenador"); N.forEach(p=>brandPage[p.house]??="nicho");
+const brandPage={}; P.forEach(p=>brandPage[p.house]??="arabes"); D.forEach(p=>brandPage[p.house]??="disenador");
 document.getElementById("menuBrands").innerHTML=Object.keys(brandPage).map(h=>`<button data-brand="${h}">${h}</button>`).join("");
 function goPage(page){ if(location.hash!=="#"+page) location.hash=page; else window.scrollTo(0,0); }
 menu.addEventListener("click",e=>{
@@ -677,7 +618,7 @@ menu.addEventListener("click",e=>{
   if(t.tagName==="A"){ e.preventDefault(); closeMenu(); goPage(t.getAttribute("href").slice(1)); return; }
   closeMenu();
   if(t.dataset.brand){ const page=brandPage[t.dataset.brand]; goPage(page);
-    const fl=document.getElementById({arabes:"filters",disenador:"filters2",nicho:"filters3"}[page]);
+    const fl=document.getElementById({arabes:"filters",disenador:"filters2"}[page]);
     fl.querySelector(`[data-f="${CSS.escape(t.dataset.brand)}"]`)?.click(); }
   else if(t.dataset.tag){ openSearch(); q.value=t.dataset.tag; runSearch(); }
   else if(t.hasAttribute("data-search")) openSearch();
